@@ -81,3 +81,16 @@ trouble in Montgomery’s fast branchless formulas for x-coordinate scalar
 multiplication on elliptic curves of the form by^2 = x^3 + ax^2 + x. The
 analysis shows that some multiplications and branches can be eliminated
 from elliptic-curve primality proofs and from elliptic-curve cryptography
+
+# Signature Schemes
+
+## EdDSA
+
+* [High-speed high-security signatures](https://www.iacr.org/workshops/ches/ches2011/presentations/Session%203/CHES2011_Session3_2.pdf)
+   - Peter Schwabe, Daniel J. Bernstein, Niels Duif, Tanja Lange, and Bo-Yin Yang
+
+* [EdDSA for more curves](https://ed25519.cr.yp.to/eddsa-20150704.pdf)
+   - Daniel J. Bernstein, Simon Josefsson, Simon Josefsson Datakonsult, Tanja Lange, Peter Schwabe, Bo-Yin Yang
+   - > The original specification of EdDSA was suitable only for finite fields Fq with q mod 4 = 1. The
+main purpose of this document is to extend EdDSA to allow finite fields Fq with any odd q. This
+document also extends EdDSA to support prehashing, i.e., signing the hash of a message.
