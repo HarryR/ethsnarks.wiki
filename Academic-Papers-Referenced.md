@@ -1,0 +1,83 @@
+The following academic papers and presentations are used as references:
+
+# zkSNARKs
+
+* [On the Size of Pairing-based Non-interactive Arguments](https://eprint.iacr.org/2016/260.pdf)
+   - Jens Groth
+   - > Non-interactive arguments enable a prover to convince a verifier that a statement
+is true. Recently there has been a lot of progress both in theory and practice on
+constructing highly efficient non-interactive arguments with small size and low verification
+complexity, so-called succinct non-interactive arguments (SNARGs) and succinct
+non-interactive arguments of knowledge (SNARKs)...
+
+* [Snarky Signatures: Minimal Signatures of Knowledge from Simulation-Extractable SNARKs](https://eprint.iacr.org/2017/540)
+   - Jens Groth and Mary Maller
+   - > We construct a pairing-based simulation-extractable succinct non-interactive argument of knowledge (SE-SNARK) that consists of only 3 group elements and has highly efficient verification. By formally linking SE-SNARKs to signatures of knowledge, we then obtain a succinct signature of knowledge consisting of only 3 group elements.
+
+# Elliptic Curves
+
+## Twisted Edwards
+
+* [Twisted Edwards Curves](https://cr.yp.to/newelliptic/twisted-20080313.pdf)
+   - Daniel J. Bernstein, Peter Birkner, Marc Joye, Tanja Lange, and Christiane Peters
+   - > This paper introduces “twisted Edwards curves,” a generalization
+of the recently introduced Edwards curves; shows that twisted
+Edwards curves include more curves over finite fields, and in particular
+every elliptic curve in Montgomery form; shows how to cover even more
+curves via isogenies; presents fast explicit formulas for twisted Edwards
+curves in projective and inverted coordinates; and shows that twisted
+Edwards curves save time for many curves that were already expressible
+as Edwards curves.
+
+* [Twisted Edwards Curves Revisited](https://iacr.org/archive/asiacrypt2008/53500329/53500329.pdf)
+   - Huseyin Hisil, Kenneth Koon-Ho Wong, Gary Carter, and Ed Dawson
+   - > This paper introduces fast algorithms for performing group
+operations on twisted Edwards curves, pushing the recent speed limits of
+Elliptic Curve Cryptography (ECC) forward in a wide range of applications.
+Notably, the new addition algorithm uses1
+8M for suitably selected
+curve constants. In comparison, the fastest point addition algorithms for
+(twisted) Edwards curves stated in the literature use 9M + 1S. It is also
+shown that the new addition algorithm can be implemented with four
+processors dropping the effective cost to 2M. This implies an effective
+speed increase by the full factor of 4 over the sequential case. Our results
+allow faster implementation of elliptic curve scalar multiplication.
+In addition, the new point addition algorithm can be used to provide
+a natural protection from side channel attacks based on simple power
+analysis (SPA).
+
+## Montgomery Form
+
+* [Speeding the Pollard and Elliptic Curve Methods of Factorization](https://www.ams.org/journals/mcom/1987-48-177/S0025-5718-1987-0866113-7/S0025-5718-1987-0866113-7.pdf)
+   - Peter L. Montgomery
+   - > Since 1974, several algorithms have been developed that attempt to factor a large
+number N by doing extensive computations modulo N and occasionally taking GCDs with
+N. These began with Pollard's p - 1 and Monte Carlo methods. More recently, Williams
+published a p + 1 method, and Lenstra discovered an elliptic curve method (ECM). We
+present ways to speed all of these. One improvement uses two tables during the second phases
+of p ± 1 and ECM, looking for a match. Polynomial preconditioning lets us search a fixed
+table of size n with n/2 + o(n) multiplications. A parametrization of elliptic curves lets Step
+1 of ECM compute the x-coordinate of nP from that of P in about 9.3 log2 n multiplications
+for arbitrary P.
+
+* [Montgomery curves and the Montgomery ladder](https://eprint.iacr.org/2017/293.pdf)
+   - Daniel J. Bernstein and Tanja Lange
+   - > The Montgomery ladder is a remarkably simple method of
+computing scalar multiples of points on a broad class of elliptic curves.
+This article surveys a wide range of topics related to the Montgomery
+ladder, both from the historical perspective of Weierstrass curves and
+from the modern perspective of Edwards curves. New material includes
+a full proof of a complete constant-time ladder algorithm suitable for
+cryptographic applications.
+
+* [Efficient Elliptic Curve Cryptosystems from a Scalar Multiplication Algorithm with Recovery of the y-Coordinate on a Montgomery-Form Elliptic Curve](https://link.springer.com/content/pdf/10.1007/3-540-44709-1_12.pdf)
+   - Katsuyuki Okeya and Kouichi Sakurai
+   - > We present a scalar multiplication algorithm with recovery of the y-coordinate on a Montgomery form elliptic curve over any non-binary field. The previous algorithms for scalar multiplication on a Montgomery form do not consider how to recover the y-coordinate.
+
+* [Can we avoid tests for zero in fast elliptic-curve arithmetic?](https://cr.yp.to/ecdh/curvezero-20060726.pdf)
+   - Daniel J. Bernstein
+   - > This paper analyzes the exact extent to which 0 and ∞ cause
+trouble in Montgomery’s fast branchless formulas for x-coordinate scalar
+multiplication on elliptic curves of the form by^2 = x^3 + ax^2 + x. The
+analysis shows that some multiplications and branches can be eliminated
+from elliptic-curve primality proofs and from elliptic-curve cryptography
