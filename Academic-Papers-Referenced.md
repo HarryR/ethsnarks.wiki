@@ -46,6 +46,15 @@ In addition, the new point addition algorithm can be used to provide
 a natural protection from side channel attacks based on simple power
 analysis (SPA).
 
+ * [Elliptic Curves for Security](https://tools.ietf.org/html/draft-irtf-cfrg-curves-11#ref-reducing)
+   -  A. Langley, M. Hamburg, S. Turner
+   - > This memo specifies two elliptic curves over prime fields that offer
+   high practical security in cryptographic applications, including
+   Transport Layer Security (TLS).  These curves are intended to operate
+   at the ~128-bit and ~224-bit security level, respectively, and are
+   generated deterministically based on a list of required properties.
+
+
 ## Montgomery Form
 
 * [Speeding the Pollard and Elliptic Curve Methods of Factorization](https://www.ams.org/journals/mcom/1987-48-177/S0025-5718-1987-0866113-7/S0025-5718-1987-0866113-7.pdf)
@@ -81,6 +90,14 @@ trouble in Montgomery’s fast branchless formulas for x-coordinate scalar
 multiplication on elliptic curves of the form by^2 = x^3 + ax^2 + x. The
 analysis shows that some multiplications and branches can be eliminated
 from elliptic-curve primality proofs and from elliptic-curve cryptography
+
+ * [Efficient arithmetic on elliptic curves using a mixed Edwards–Montgomery representation](https://eprint.iacr.org/2008/218.pdf)
+   - Wouter Castryck, Steven Galbraith, and Reza Rezaeian Farashahi
+   - > From the viewpoint of x-coordinate-only arithmetic on elliptic
+curves, switching between the Edwards model and the Montgomery
+model is quasi cost-free. We use this observation to speed up Montgomery’s
+algorithm, reducing the complexity of a doubling step from
+2M + 2S to 1M + 3S for suitably chosen curve parameters.
 
 # Signature Schemes
 
