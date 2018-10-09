@@ -99,6 +99,21 @@ model is quasi cost-free. We use this observation to speed up Montgomery’s
 algorithm, reducing the complexity of a doubling step from
 2M + 2S to 1M + 3S for suitably chosen curve parameters.
 
+# Ciphers
+
+* [MiMC: Efficient Encryption and Cryptographic Hashing with Minimal Multiplicative Complexity]()
+   - Martin Albrecht, Lorenzo Grassi, Christian Rechberger, Arnab Roy, and Tyge Tiessen
+   - > . We explore cryptographic primitives with low multiplicative
+complexity. This is motivated by recent progress in practical applications
+of secure multi-party computation (MPC), fully homomorphic encryption
+(FHE), and zero-knowledge proofs (ZK) where primitives from
+symmetric cryptography are needed and where linear computations are,
+compared to non-linear operations, essentially “free”. Starting with the
+cipher design strategy “LowMC” from Eurocrypt 2015, a number of bitoriented
+proposals have been put forward, focusing on applications where
+the multiplicative depth of the circuit describing the cipher is the most
+important optimization goal.
+
 # Signature Schemes
 
 ## EdDSA
