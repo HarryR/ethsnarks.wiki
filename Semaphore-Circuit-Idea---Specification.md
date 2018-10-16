@@ -1,4 +1,6 @@
-The Semaphore signalling mechanism allows you to sign signals and attest to events in an anonymous way, 
+The Semaphore signalling mechanism allows you to sign signals and attest to events in an anonymous way, signals by the same person can't be linked with each other as long as they don't violate the unique constraints, but if the same person emits two signals with the same unique constraint then they will be linkable.
+
+For every signal there are 3 public variables, and an arbitrary number of private variables, this allows on-chain contracts to verify or enforce public inputs which won't de-anonymise the signaller.
 
 ## Signal Registry
 
