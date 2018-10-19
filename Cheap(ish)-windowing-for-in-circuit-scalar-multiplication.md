@@ -56,19 +56,22 @@ The following code solves these:
 ```python
 import sys
 from math import log2, ceil
+from os import urandom
 from random import randint
 from ethsnarks.field import SNARK_SCALAR_FIELD, FQ
+from ethsnarks.jubjub import Point
 from z3 import *
 
 prime = SNARK_SCALAR_FIELD
 
-N = 5
+N = 4
 
 p = []
 for _ in range(0, N):
-	x = randint(1, prime-1)
-	y = randint(1, prime-1)
-	p.append((x, y))
+	#x = randint(1, prime-1)
+	#y = randint(1, prime-1)
+	point = Point.from_hash(urandom(32))
+	p.append((point.x.n, point.y.n))
 
 p[0] = (0, 1)
 
@@ -92,25 +95,26 @@ B = 1
 
 for i in range(0, N):
 	bits = [int(_) for _ in bin(i)[2:].rjust(nbits, '0')]
+	summed_bits = sum(bits)	
 
 	# Y = 0 if both bits are zero, otherwise 1
-	summed_bits = sum(bits)
 	summed_inv = (1 / FQ(summed_bits, prime)).n
 	Y = (summed_bits * summed_inv) % prime
-	S.add( (summed_bits * summed_inv) % prime == Y )
+	#S.add( (summed_bits * summed_inv) % prime == Y )
+	S.add( summed_bits * (1 - Y) == 0 )
 	S.add( (Y * Y) % prime == Y )
+
+	print(bits)
 
 	sumargs_A = []
 	for j, b in enumerate(bits):
 		sumargs_A.append( (coefficients_A[j] * b) )
 	sumargs_A.append(coefficients_A[j+1])
-	sumargs_A.append(Y)
 
 	sumargs_B = []
 	for j, b in enumerate(bits):
 		sumargs_B.append( (coefficients_B[j] * b) )		
 	sumargs_B.append(coefficients_B[j+1])
-	sumargs_B.append(Y)
 
 	Ax = Sum(sumargs_A) % prime
 	Cx = p[i][0]
@@ -144,14 +148,12 @@ for i in range(0, N):
 	for j, b in enumerate(bits):
 		summed_A += b * int(str(model[coefficients_A[j]]))
 	summed_A += int(str(model[coefficients_A[j+1]]))
-	summed_A += Y
 	summed_A = summed_A % prime
 
 	summed_B = 0
 	for j, b in enumerate(bits):
 		summed_B += b * int(str(model[coefficients_B[j]]))
 	summed_B += int(str(model[coefficients_B[j+1]]))
-	summed_B += Y
 	summed_B = summed_B % prime
 
 	x = (summed_A * Y)
@@ -160,7 +162,7 @@ for i in range(0, N):
 	y = (summed_B * Y)
 	print('y', bits, p[i][1], y)
 
-	assert p[i][0] == x
+	#assert p[i][0] == x
 	assert p[i][1] == y + 1
 	print()
 ```
