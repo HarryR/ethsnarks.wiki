@@ -1,4 +1,8 @@
-One of the hashing functions used by EthSnarks is MiMC in combination with the Miyaguchi–Preneel construct. MiMC is a cipher designed specifically to have low-multiplicative complexity and work efficiently with multi-party-computation and zkSNARKs.
+One of the hashing functions used by EthSnarks is [MiMC](https://eprint.iacr.org/2016/492.pdf) in combination with the Miyaguchi–Preneel one-way compression construct. MiMC is a cipher designed specifically to have low-multiplicative complexity and work efficiently with multi-party-computation and zkSNARKs, and the one-way compression construct allows it to be used as a hashing function.
+
+## Compression Function
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Miyaguchi-Preneel_hash.svg/940px-Miyaguchi-Preneel_hash.svg.png" width="200" />
 
 ## MiMC Security
 
@@ -38,11 +42,11 @@ The following table shows results with different numbers of rounds:
 | 75 | 181 bits | ... |
 | 107 | 255 bits | ... |
 
-From this I conclude that 12 rounds may be sufficient in some specific cases, but with 24 rounds the real-world feasibility of an interpolation attack currently requires more resources than any possible gain.
+From this I conclude that 12 rounds may be sufficient in some specific cases but has known limits which are easily attainable, but with 24 rounds the real-world feasibility of an interpolation attack currently requires more resources than any possible gain.
 
-## Compression Function
+### GCD Attack
 
-<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Miyaguchi-Preneel_hash.svg/940px-Miyaguchi-Preneel_hash.svg.png" width="200" />
+The complexity of the GCD attack is higher than that of the interpolation attack.
 
 # References
 
