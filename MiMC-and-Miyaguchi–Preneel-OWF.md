@@ -8,6 +8,10 @@ Where `E` is the MiMC cipher. For the first message a fixed key (or IV) is used.
 
 The decision to use the Miyaguchi–Preneel one-way compression construct versus the Sponge construct described in the MiMC paper is because it is conceptually much simpler, the properties of the cipher are preserved, it doesn't operate on bits and doesn't require any changes to the size of the field to reach a specified security level.
 
+### Malleability and General Protections
+
+In order to avoid block-level attacks different round constants must be used for every message in a sequence of messages and a different IV for every instance/purpose of the function. For example, for a variant of the function which compresses three messages into a single output, where it's purpose is for use as the leaf of a Merkle tree, it has a unique IV 'Merkle-Tree-Level-0' and then three sets of round constants.
+
 ## MiMC Security
 
 Specifically, for zkSNARKs on Ethereum the prime field the cipher operates over is: 21888242871839275222246405745257275088548364400416034343698204186575808495617. As per §4 Proposition 1 of the MiMC paper: Any monomial `x^d` is a permutation in the field Fp iff `gcd(d, p − 1) = 1`. In the case of the field used by EthSnarks the exponent of `5` is a permutation.
@@ -56,3 +60,6 @@ The complexity of the GCD attack is higher than that of the interpolation attack
 
  * [MiMC: Efficient Encryption and Cryptographic Hashing with Minimal Multiplicative Complexity](https://eprint.iacr.org/2016/492.pdf)
    - Martin Albrecht, Lorenzo Grassi, Christian Rechberger, Arnab Roy, and Tyge Tiessen
+
+ * [MPC-Friendly Symmetric Key Primitives](https://eprint.iacr.org/2016/542.pdf)
+   - Lorenzo Grassi, Christian Rechberger, Dragos Rotaru, Peter Scholl, Nigel P. Smart
