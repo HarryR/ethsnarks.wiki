@@ -4,6 +4,10 @@ One of the hashing functions used by EthSnarks is [MiMC](https://eprint.iacr.org
 
 <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Miyaguchi-Preneel_hash.svg/940px-Miyaguchi-Preneel_hash.svg.png" width="200" />
 
+Where `E` is the MiMC cipher. For the first message a fixed key (or IV) is used. For the second message the previous output is used as the key. At every round the message, key and encrypted output are added together.
+
+The decision to use the Miyaguchi–Preneel one-way compression construct versus the Sponge construct described in the MiMC paper is because it is conceptually much simpler, the properties of the cipher are preserved, it doesn't operate on bits and doesn't require any changes to the size of the field to reach a specified security level.
+
 ## MiMC Security
 
 Specifically, for zkSNARKs on Ethereum the prime field the cipher operates over is: 21888242871839275222246405745257275088548364400416034343698204186575808495617. As per §4 Proposition 1 of the MiMC paper: Any monomial `x^d` is a permutation in the field Fp iff `gcd(d, p − 1) = 1`. In the case of the field used by EthSnarks the exponent of `5` is a permutation.
