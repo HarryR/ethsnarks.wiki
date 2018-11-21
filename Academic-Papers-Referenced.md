@@ -14,6 +14,16 @@ non-interactive arguments of knowledge (SNARKs)...
    - Jens Groth and Mary Maller
    - > We construct a pairing-based simulation-extractable succinct non-interactive argument of knowledge (SE-SNARK) that consists of only 3 group elements and has highly efficient verification. By formally linking SE-SNARKs to signatures of knowledge, we then obtain a succinct signature of knowledge consisting of only 3 group elements.
 
+* [Making Groth’s zk-SNARK Simulation Extractable in the Random Oracle Model](https://eprint.iacr.org/2018/187.pdf)
+   - Sean Bowe and Ariel Gabizon
+   - > The purpose of this note is to provide a variant of Groth’s zk-SNARK [5]
+that satisfies simulation extractability, which is a strong form of adaptive
+non-malleability. Let us call such a construction a zk-SE-SNARK for brevity.
+A straightforward alteration of the construction gives a succinct Signature of
+Knowledge (SoK). Our construction of both primitives uses a bilinear group
+(G1, G2, GT ) and a proof/signature requires three G1 elements and two G2
+elements.
+
 # Elliptic Curves
 
 ## Twisted Edwards
