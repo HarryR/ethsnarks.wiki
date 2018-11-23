@@ -111,9 +111,9 @@ algorithm, reducing the complexity of a doubling step from
 
 # Ciphers
 
-* [MiMC: Efficient Encryption and Cryptographic Hashing with Minimal Multiplicative Complexity]()
+* [MiMC: Efficient Encryption and Cryptographic Hashing with Minimal Multiplicative Complexity](https://eprint.iacr.org/2016/492.pdf)
    - Martin Albrecht, Lorenzo Grassi, Christian Rechberger, Arnab Roy, and Tyge Tiessen
-   - > . We explore cryptographic primitives with low multiplicative
+   - > We explore cryptographic primitives with low multiplicative
 complexity. This is motivated by recent progress in practical applications
 of secure multi-party computation (MPC), fully homomorphic encryption
 (FHE), and zero-knowledge proofs (ZK) where primitives from
@@ -123,6 +123,14 @@ cipher design strategy “LowMC” from Eurocrypt 2015, a number of bitoriented
 proposals have been put forward, focusing on applications where
 the multiplicative depth of the circuit describing the cipher is the most
 important optimization goal.
+
+ * [MPC-Friendly Symmetric Key Primitives](https://eprint.iacr.org/2016/542.pdf)
+   - Lorenzo Grassi, Christian Rechberger, Dragos Rotaru, Peter Scholl and Nigel P. Smart
+   - > We discuss the design of symmetric primitives, in particular Pseudo-Random Functions (PRFs) which are suitable for use in a secret-sharing based MPC system. We consider three different PRFs: the Naor-Reingold PRF, a PRF based on the Legendre symbol, and a specialized block cipher design called MiMC. We present protocols for implementing these PRFs within a secret-sharing based MPC system, and discuss possible applications. We then compare the performance of our protocols. Depending on the application, different PRFs may offer different optimizations and advantages over the classic AES benchmark. Thus, we cannot conclude that there is one optimal PRF to be used in all situations.
+
+ * [MARVELlous: a STARK-Friendly Family of Cryptographic Primitives](https://eprint.iacr.org/2018/1098.pdf)
+   - Tomer Ashur and Siemen Dhooghe
+   - > We propose MARVELlous—a family of cryptographic algorithms specifically designed for STARK efficiency. The family currently includes the block cipher Jarvis and the hash function Friday. The design of Jarvis is inspired by the design of Rijndael, better known as the AES. By doing so we create a cipher with similar properties to those of Rijndael which allows us to reuse the wide trail strategy to argue the resistance of the design against differential and linear cryptanalysis and focus our efforts on resistance against algebraic attacks. Friday is a Merkle-Dåmgard based hash function instantiated with Jarvis as its compression function thus it inherits its security properties up to the birthday bound.
 
 # Signature Schemes
 
