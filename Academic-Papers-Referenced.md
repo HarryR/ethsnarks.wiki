@@ -132,6 +132,11 @@ important optimization goal.
    - Tomer Ashur and Siemen Dhooghe
    - > We propose MARVELlous—a family of cryptographic algorithms specifically designed for STARK efficiency. The family currently includes the block cipher Jarvis and the hash function Friday. The design of Jarvis is inspired by the design of Rijndael, better known as the AES. By doing so we create a cipher with similar properties to those of Rijndael which allows us to reuse the wide trail strategy to argue the resistance of the design against differential and linear cryptanalysis and focus our efforts on resistance against algebraic attacks. Friday is a Merkle-Dåmgard based hash function instantiated with Jarvis as its compression function thus it inherits its security properties up to the birthday bound.
 
+ * [Constructing Cryptographic Hash Functions
+from Fixed-Key Blockciphers](https://www.iacr.org/archive/crypto2008/51570433/51570433.pdf)
+   - Phillip Rogaway and John Steinberger
+   - > We propose a family of compression functions built from fixed-key blockciphers and investigate their collision and preimage security in the ideal-cipher model. The constructions have security approaching and in many cases equaling the security upper bounds found in previous work of the authors. In particular, we describe a 2n-bit to n-bit compression function using three n-bit permutation calls that has collision security N^0.5, where N = 2^n, and we describe 3n-bit to 2n-bit compression functions using five and six permutation calls and having collision security of at least N^0.55 and N^0.63.
+
 # Signature Schemes
 
 ## EdDSA
