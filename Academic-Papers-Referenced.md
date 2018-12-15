@@ -149,3 +149,12 @@ from Fixed-Key Blockciphers](https://www.iacr.org/archive/crypto2008/51570433/51
    - > The original specification of EdDSA was suitable only for finite fields Fq with q mod 4 = 1. The
 main purpose of this document is to extend EdDSA to allow finite fields Fq with any odd q. This
 document also extends EdDSA to support prehashing, i.e., signing the hash of a message.
+
+# Optimisation
+
+ * [Highly-Parallel Montgomery Multiplication for Multi-core General-Purpose Microprocessors](https://eprint.iacr.org/2012/140.pdf)
+   - Selçuk Baktr and Erkay Savas
+
+ * [Implementing modular arithmetic using
+OpenCL](https://brage.bibsys.no/xmlui/bitstream/handle/11250/143956/Fredrik%20Gundersen.pdf?sequence=4)
+   - Fredrik Gundersen
