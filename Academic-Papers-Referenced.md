@@ -150,7 +150,18 @@ from Fixed-Key Blockciphers](https://www.iacr.org/archive/crypto2008/51570433/51
 main purpose of this document is to extend EdDSA to allow finite fields Fq with any odd q. This
 document also extends EdDSA to support prehashing, i.e., signing the hash of a message.
 
-# Optimisation
+# Optimisations
+
+ * [Efficient Software-Implementation of Finite Fields with Applications to Cryptography](http://www.sandeepkumar.org/my/papers/2006_ActaApplMath_EfficientSoftFiniteF.pdf)
+   - Jorge Guajardo, Sandeep S. Kumar, Christof Paar, Jan Pelzl
+   - >  In this work, we present a survey of efficient techniques for software implementation of finite field arithmetic especially suitable for cryptographic applications.
+We discuss different algorithms for three types of finite fields and their special
+versions popularly used in cryptography: Binary fields, prime fields and extension
+fields. Implementation details of the algorithms for field addition/subtraction, field
+multiplication, field reduction and field inversion for each of these fields are discussed
+in detail. The efficiency of these different algorithms depends largely on the underlying micro-processor architecture. Therefore, a careful choice of the appropriate
+set of algorithms has to be made for a software implementation depending on the
+performance requirements and available resources.
 
  * [Highly-Parallel Montgomery Multiplication for Multi-core General-Purpose Microprocessors](https://eprint.iacr.org/2012/140.pdf)
    - Selçuk Baktr and Erkay Savas
