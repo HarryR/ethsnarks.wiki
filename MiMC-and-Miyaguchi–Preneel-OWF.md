@@ -63,3 +63,9 @@ The complexity of the GCD attack is higher than that of the interpolation attack
 
  * [MPC-Friendly Symmetric Key Primitives](https://eprint.iacr.org/2016/542.pdf)
    - Lorenzo Grassi, Christian Rechberger, Dragos Rotaru, Peter Scholl, Nigel P. Smart
+
+ * [Feistel Structures for MPC, and More](https://eprint.iacr.org/2019/397.pdf)
+   - Martin R. Albrecht, Lorenzo Grassi, Léo Perrin, Sebastian Ramacher, Christian Rechberger, Dragos Rotaru, Arnab Roy and Markus Schofnegger
+ 
+ * [Collisions on Feistel-MiMC and univariate GMiMC](https://eprint.iacr.org/2019/951.pdf)
+   - Xavier Bonnetain
