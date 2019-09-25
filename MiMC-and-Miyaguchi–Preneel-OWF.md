@@ -69,3 +69,6 @@ The complexity of the GCD attack is higher than that of the interpolation attack
  
  * [Collisions on Feistel-MiMC and univariate GMiMC](https://eprint.iacr.org/2019/951.pdf)
    - Xavier Bonnetain
+
+ * [Improved Interpolation Attacks on Cryptographic Primitives of Low Algebraic Degree](https://eprint.iacr.org/2019/812)
+   - Chaoyun Li and Bart Preneel
